@@ -1,0 +1,28 @@
+---
+permalink: /_headers
+eleventyExcludeFromCollections: true
+---
+{#-
+  Generates Netlify's `_headers` file: the per-section Content-Security-Policy.
+  (All other security headers are in netlify.toml for "/*".) See
+  src/_data/csp.js for why the CSP can't simply be one "/*" rule.
+
+  One rule per top-level section that has pages — derived from collections.all,
+  so a new section (e.g. /blog/) is covered automatically. /admin/ is never a
+  collection page (it's passthrough-copied), so it only gets the admin policy.
+-#}
+{%- set sections = [] -%}
+{%- for p in collections.all -%}
+  {%- set seg = p.url.split("/")[1] -%}
+  {%- if seg and seg != "admin" and not (seg in sections) -%}
+    {%- set sections = (sections.push(seg), sections) -%}
+  {%- endif -%}
+{%- endfor %}
+/
+  Content-Security-Policy: {{ csp.site | safe }}
+{% for seg in sections | sort %}
+/{{ seg }}/*
+  Content-Security-Policy: {{ csp.site | safe }}
+{% endfor %}
+/admin/*
+  Content-Security-Policy: {{ csp.admin | safe }}

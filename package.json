@@ -18,7 +18,9 @@
     "@11ty/eleventy": "^3.0.0",
     "@11ty/eleventy-img": "^5.0.0",
     "@resvg/resvg-js": "^2.6.2",
+    "decap-cms": "^3.17.3",
     "html-minifier-terser": "^7.2.0",
+    "netlify-identity-widget": "^2.0.3",
     "rimraf": "^6.0.1"
   }
 }

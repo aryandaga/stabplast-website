@@ -26,6 +26,12 @@ layout: layouts/base.njk
   <div class="container">
     <article class="prose">
       <p class="article-meta">Published {{ page.date.toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" }) }} · Stabplast Technical Team</p>
+      {% if image %}
+      {% set coverSub = image | imgSubdir %}
+      <figure class="article-cover">
+        {% image image | imgPath, imageAlt, "(max-width: 768px) 100vw, 760px", { subdir: coverSub, loading: "eager", fetchpriority: "high" } %}
+      </figure>
+      {% endif %}
       {{ content | safe }}
 
       <p><a class="btn btn--accent" href="{{ site.cta.quote.href }}">Discuss your formulation with us</a></p>
@@ -40,6 +46,9 @@ layout: layouts/base.njk
   "headline": {{ title | dump | safe }},
   "description": {{ description | dump | safe }},
   "datePublished": "{{ page.date.toISOString() }}",
+  {%- if image and (image | imgSubdir) %}
+  "image": {{ image | absoluteUrl(site.url) | dump | safe }},
+  {%- endif %}
   "mainEntityOfPage": "{{ page.url | absoluteUrl(site.url) }}",
   "author": { "@type": "Organization", "name": "{{ site.legalName }}" },
   "publisher": { "@type": "Organization", "name": "{{ site.legalName }}", "url": "{{ site.url }}" }

@@ -32,7 +32,7 @@ retired; `.github/workflows/deploy.yml` was deleted.
 ## Layout
 
 ```
-netlify.toml              Netlify build config + security headers (HSTS, CSP, etc.) +
+netlify.toml              Netlify build config + security headers (HSTS etc. — NOT the CSP) +
                           /api/contact → Netlify Function rewrite + long-cache headers
 netlify/functions/contact.mjs  same-origin contact-form proxy (forwards to Apps Script
                           URL held in the FORM_ENDPOINT Netlify env var, not in repo)
@@ -48,6 +48,14 @@ src/
     applications.js       application records; `detail: true` ⇒ gets own page
     appDetails.js         = applications.filter(a => a.detail) (feeds pagination)
     home.js               homepage content: heroSlides, stats, services, sustainability
+    csp.js                Content-Security-Policy strings: `site` + `admin` (see below)
+  admin/                  Content Manager (Decap CMS): index.html + config.yml, copied
+                          verbatim to /admin/ (never templated)
+  articles/*.md           Knowledge Hub articles — written by hand OR by the owners via
+                          the Content Manager (front matter: title, description, date,
+                          image, imageAlt, draft)
+  assets/uploads/         photos uploaded through the Content Manager
+  headers.njk             generates Netlify `_headers` (per-section CSP)
   _includes/
     layouts/base.njk      HTML shell: SEO/OG/JSON-LD, fonts, CSS/JS with ?v=buildId,
                           WhatsApp float, to-top button
@@ -107,6 +115,39 @@ Deployed at the root of the custom domain (no pathPrefix), so:
   form `aria-live` status. Keep it that way.
 - Commits: conventional (`feat:`, `fix:`, `chore:`).
 
+## Content Manager (owners publish articles + photos)
+
+- `/admin/` = **Decap CMS 3** (npm devDependency, self-hosted: `.eleventy.js`
+  passthrough-copies `decap-cms.js` + its `*.decap-cms.js` chunks + `*.wasm`
+  and the `netlify-identity-widget` into `_site/admin/`). One collection,
+  `articles` → `src/articles/*.md`. Config: `src/admin/config.yml`.
+- **Login:** Netlify Identity (invite-only) + **Git Gateway**, which commits the
+  owner's article/photo straight to `main` → normal Netlify rebuild → live in
+  ~1–2 min. Owners need no GitHub account. Invite/password-reset emails land on
+  the site root with `#…_token=`; an inline script in `base.njk` forwards them
+  to `/admin/`.
+- **Photos:** uploads go to `src/assets/uploads/` (public `/assets/uploads/`).
+  The `imgPath` filter maps that public path to the file on disk; uploads get
+  their own derivative folder `/assets/img/blog/` (shortcode `subdir`) so a
+  same-named upload can't overwrite a product image's derivatives. Photos the
+  owners place inside an article body are plain Markdown `<img>`; the
+  `articleImages` transform swaps them for the responsive `<picture>` (alt falls
+  back to the article title).
+- **Drafts:** `draft: true` → excluded from production builds by an Eleventy
+  preprocessor (no page, listing or sitemap entry). Still renders in `npm run dev`.
+- **Local testing:** `npx decap-server` (port 8081) + serve `_site`, then open
+  `/admin/` on localhost — Decap's `local_backend` writes to the working tree.
+
+## Content-Security-Policy
+
+Lives in `src/_data/csp.js`, emitted per section into `_site/_headers` by
+`src/headers.njk` — **not** in `netlify.toml`. Netlify combines every header
+rule matching a path and the browser enforces all of them, so a strict `"/*"`
+CSP would also bind `/admin/`, and Decap needs `'unsafe-eval'`. So `csp.site`
+is applied to `/` and each top-level section that has pages (derived from
+`collections.all`, so new sections are covered automatically), and `csp.admin`
+only to `/admin/*`. Adding a third-party origin → edit `csp.js`.
+
 ## External services
 
 - **Contact form** → browser POSTs same-origin to `/api/contact`, which Netlify
@@ -120,14 +161,29 @@ Deployed at the root of the custom domain (no pathPrefix), so:
 - **Cloudflare Turnstile** — public site key in `site.forms.turnstileSiteKey`;
   honeypot field `_gotcha` as backup.
 - **Google Maps** keyless embed; **Google Fonts** (Inter); **wa.me** WhatsApp link.
+- **Netlify Identity + Git Gateway** — logins for the `/admin/` Content Manager
+  (enabled in the Netlify dashboard, not in this repo).
 - Site email is `ankit@stabplastchemo.in` (Zoho); the `stabplastchemo.com`
   identity domain still exists for mail only.
 - Nothing is required locally beyond `npm install` — form/captcha degrade gracefully.
   Netlify env vars (e.g. `FORM_ENDPOINT`) are only needed for the deployed function.
 
-## Known gaps / debt (as of 2026-07)
+## Product catalog status (as of 2026-11)
 
-- Many product specs in `products.js` still `[verify]` drafts (`verified:false`).
-- `descOnly` categories (Calcium Organic, Lubricants, Impact Modifiers) have no
-  product records yet.
+**Complete.** All 8 categories have product records — 26 products, each with
+its own page, description, applications/forms/packaging, and a branded card
+image (Shaurya's 2026-09 image set). No `[verify]` markers remain in
+`products.js`.
+
+- Spec tables are intentionally **not rendered** on product pages (removed in
+  `e1676c9`, 2026-07). `specTables` data is still kept for 10 products
+  (`dataStatus` `full`/`msds`); the other 16 are `described` only. Re-showing
+  specs would need TDS sheets for those 16.
+- Product `Product` JSON-LD was removed on purpose (2026-09, `13bd3d2`): Google
+  requires `offers`/`review`/`aggregateRating`, and this is a quote-on-request
+  catalog. Don't re-add it without real price or review data.
+
+## Known gaps / debt
+
+- `site.js`: social links empty and default OG image still `[VERIFY]`.
 - No tests, no linting/formatting config.

@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  Content Manager (Decap CMS) — private admin for the owners to publish
+  articles + photos. Lives at /admin/. Copied verbatim to _site/admin/
+  (passthrough, NOT an Eleventy template — see .eleventy.js).
+
+  Everything is self-hosted from /admin/ (decap-cms.js + its chunks and the
+  Netlify Identity widget are copied from node_modules at build time) so the
+  site-wide Content-Security-Policy (script-src 'self') still applies — no
+  third-party CDN. Login = Netlify Identity (invite-only); saving = Git Gateway
+  commits to `main`, which triggers a normal Netlify rebuild.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Content Manager | Stabplast Chemo Industries</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/admin/netlify-identity-widget.js"></script>
+</head>
+<body>
+  <script src="/admin/decap-cms.js"></script>
+  <script>
+    // Make the editor's live preview look like the real article pages.
+    CMS.registerPreviewStyle("/styles/tokens.css");
+    CMS.registerPreviewStyle("/styles/global.css");
+  </script>
+</body>
+</html>

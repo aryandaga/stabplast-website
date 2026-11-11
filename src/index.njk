@@ -193,7 +193,8 @@ heroHeader: true
     {% if featured %}
     <a class="article-feature" href="{{ featured.url }}">
       <div class="article-feature__media">
-        {% image featured.data.image, featured.data.imageAlt, "(max-width: 768px) 100vw, 520px" %}
+        {% set featuredSub = featured.data.image | imgSubdir %}
+        {% image featured.data.image | imgPath, featured.data.imageAlt, "(max-width: 768px) 100vw, 520px", { subdir: featuredSub } %}
       </div>
       <div class="article-feature__body">
         <span class="article-feature__tag">Featured Article</span>

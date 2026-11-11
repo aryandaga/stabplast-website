@@ -113,6 +113,10 @@
     })(window, document, "clarity", "script", {{ site.analytics.clarityId | dump | safe }});
   </script>
   {% endif %}
+  {#- Content Manager login links: Netlify Identity invite / password-reset
+      emails point at the site root with a #…_token=… fragment. Forward those to
+      /admin/, where the login widget lives, so the link "just works". -#}
+  <script>if(/(invite|recovery|confirmation|email_change)_token=/.test(location.hash))location.replace("/admin/"+location.hash);</script>
   {% block head %}{% endblock %}
 </head>
 <body{% if heroHeader %} class="has-hero-header"{% endif %}>

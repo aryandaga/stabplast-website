@@ -27,13 +27,18 @@ export default async function imageShortcode(
     fetchpriority,
     className,
     class: classAlias,
+    // Optional sub-folder of /assets/img/ (e.g. "blog" for owner uploads) so an
+    // uploaded "calcium-stearate.jpg" can never overwrite the product image's
+    // derivatives of the same name.
+    subdir = "",
   } = options;
 
+  const sub = subdir ? `${subdir.replace(/^\/+|\/+$/g, "")}/` : "";
   const metadata = await Image(src, {
     widths: [...widths, null],
     formats,
-    outputDir: "./_site/assets/img/",
-    urlPath: "/assets/img/",
+    outputDir: `./_site/assets/img/${sub}`,
+    urlPath: `/assets/img/${sub}`,
     filenameFormat: (id, s, width, format) => {
       const name = path.basename(s, path.extname(s));
       return `${name}-${width}.${format}`;

@@ -1,0 +1,107 @@
+# Decap CMS configuration — the owners' Content Manager at /admin/.
+# Docs: https://decapcms.org/docs/configuration-options/
+#
+# Each saved article = one Markdown file in src/articles/ committed to `main`
+# via Netlify Git Gateway → Netlify rebuilds → live on stabplast.com in ~1–2 min.
+# Photos are committed to src/assets/uploads/ and optimised (AVIF/WebP, resized)
+# at build time by the image pipeline, so large camera photos are fine.
+
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "content(articles): publish “{{slug}}” via Content Manager"
+    update: "content(articles): update “{{slug}}” via Content Manager"
+    delete: "content(articles): delete “{{slug}}” via Content Manager"
+    uploadMedia: "content(media): upload {{path}} via Content Manager"
+    deleteMedia: "content(media): delete {{path}} via Content Manager"
+
+# Only used on localhost, when a developer runs `npx decap-server` alongside
+# `npm run dev`. Ignored on the live site.
+local_backend: true
+
+site_url: https://stabplast.com
+display_url: https://stabplast.com
+logo_url: /assets/logo.png
+locale: en
+
+# Uploaded photos
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    description: >
+      Articles for the Knowledge Hub (stabplast.com/articles/). Write about PVC
+      chemistry, our products and how to use them. Pressing Publish puts the
+      article live within about two minutes. Turn on "Draft" to save without
+      showing it on the website.
+    folder: src/articles
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} · {{date | date('D MMM YYYY')}}"
+    sortable_fields: ["date", "title"]
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: true
+    fields:
+      - { name: layout, widget: hidden, default: layouts/article.njk }
+      - label: Title
+        name: title
+        widget: string
+        hint: >
+          What a buyer would search for works best, e.g. "Calcium Stearate in
+          PVC Pipes: Dosage and Benefits". Aim for 40–65 characters.
+      - label: Summary
+        name: description
+        widget: text
+        hint: >
+          One or two sentences (about 120–160 characters). Shown under the title
+          in Google results and on the article card.
+        pattern: ["^[\\s\\S]{50,200}$", "Please write 50–200 characters."]
+      - label: Publish date
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD
+        default: "{{now}}"
+        date_format: DD MMM YYYY
+        time_format: false
+        picker_utc: true
+      - label: Cover photo
+        name: image
+        widget: image
+        choose_url: false
+        hint: >
+          Shown at the top of the article and on its card. Landscape photos work
+          best. JPG or PNG; please keep each photo under about 5 MB.
+      - label: Cover photo description
+        name: imageAlt
+        widget: string
+        hint: >
+          Describe what is in the photo, e.g. "Bags of calcium stearate powder
+          in our Amravati warehouse". Helps Google and visually impaired readers.
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+        hint: Turn on to save without publishing. Turn off and save to publish.
+      - label: Article
+        name: body
+        widget: markdown
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        modes: [rich_text, raw]
+        hint: >
+          Use "Heading 2" for section titles. Add photos anywhere with the + button
+          → Image, and fill in its description ("Alt Text").
