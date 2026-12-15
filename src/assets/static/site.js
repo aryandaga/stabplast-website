@@ -86,8 +86,40 @@
 
     var setFill = function (i, p) { if (fills[i]) fills[i].style.transform = "scaleX(" + p + ")"; };
 
+    // Slides 2+ ship their <picture> inside <template data-slide-deferred> so
+    // the browser does not fetch it at first paint (see index.njk). Clone it
+    // into place the first time the slide is needed, then drop the template so
+    // this is a no-op afterwards.
+    var hydrate = function (i) {
+      var slide = slides[i];
+      if (!slide) return;
+      var tpl = slide.querySelector("template[data-slide-deferred]");
+      if (!tpl) return;
+      var host = tpl.parentNode;
+      var frag = tpl.content.cloneNode(true);
+      // We only clone a slide in when it is about to be shown, so the image is
+      // wanted now: promote it to eager. Leaving it lazy would make the fetch
+      // depend on intersection heuristics for an element that is technically
+      // in-viewport but transparent — unreliable, and the fade can start before
+      // the bytes arrive.
+      var img = frag.querySelector("img");
+      if (img) img.setAttribute("loading", "eager");
+      host.insertBefore(frag, tpl);
+      host.removeChild(tpl);
+    };
+
+    // Pull the NEXT slide in during idle time rather than inline, so it never
+    // competes with the LCP paint — there is a 4.8s window before it is shown.
+    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 400); };
+    var hydrateNextWhenIdle = function (i) {
+      idle(function () { hydrate((i + 1) % slides.length); });
+    };
+
     var go = function (n) {
       idx = (n + slides.length) % slides.length;
+      // The slide being shown must be hydrated now; its successor can wait.
+      hydrate(idx);
+      hydrateNextWhenIdle(idx);
       slides.forEach(function (s, i) {
         var active = i === idx;
         s.classList.toggle("is-active", active);

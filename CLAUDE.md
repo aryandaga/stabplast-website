@@ -161,6 +161,15 @@ only to `/admin/*`. Adding a third-party origin → edit `csp.js`.
 - **Cloudflare Turnstile** — public site key in `site.forms.turnstileSiteKey`;
   honeypot field `_gotcha` as backup.
 - **Google Maps** keyless embed; **Google Fonts** (Inter); **wa.me** WhatsApp link.
+- **Google Analytics 4** (`G-5KV1PL166S`) and **Microsoft Clarity**
+  (`xjsl0jjhhr`) — both loaded from `base.njk`, both allowed in `csp.js`.
+  Together ~211 KB of third-party JS against ~17 KB of first-party CSS+JS, so
+  they are the dominant main-thread cost on every page; Clarity's session
+  recording largely duplicates GA4's behavioural data if one ever needs cutting.
+- **IndexNow** — `npm run seo:ping` pushes the sitemap's URLs to Bing, Yandex,
+  Seznam and Naver. Public key in `src/_data/indexnow.js`, served at
+  `/<key>.txt` by `src/indexnow-key.njk`. No account or verification token
+  needed. Run it after a deploy that adds or materially changes pages.
 - **Netlify Identity + Git Gateway** — logins for the `/admin/` Content Manager
   (enabled in the Netlify dashboard, not in this repo).
 - Site email is `ankit@stabplastchemo.in` (Zoho); the `stabplastchemo.com`

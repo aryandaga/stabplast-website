@@ -49,6 +49,10 @@
   <noscript><link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 
+  {#- tokens.css first: global.css and home.css both depend on its custom
+      properties. Loaded as a sibling <link> rather than an @import so the
+      preload scanner can fetch all three in parallel (see global.css). -#}
+  <link rel="stylesheet" href="/styles/tokens.css?v={{ site.buildId }}">
   <link rel="stylesheet" href="/styles/global.css?v={{ site.buildId }}">
   <link rel="stylesheet" href="/styles/home.css?v={{ site.buildId }}">
 

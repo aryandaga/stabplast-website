@@ -1,8 +1,15 @@
 /* ==========================================================================
    GLOBAL STYLES — Stabplast
    Import order: tokens → reset/base → layout → components → utilities
+
+   tokens.css is NOT @imported here on purpose. An @import is invisible to the
+   browser's preload scanner, so tokens.css could only be discovered after
+   global.css had downloaded AND parsed — a serial round trip (~350ms measured)
+   sitting directly on the LCP path, since tokens.css defines every --color-*,
+   --space-* and --fs-* the sheets below reference. It is loaded as its own
+   <link> in base.njk, immediately before this file, which preserves cascade
+   order and makes the two fetches parallel. Do not re-add the @import.
    ========================================================================== */
-@import "tokens.css";
 
 /* ---------- Reset ---------- */
 *,
@@ -201,11 +208,23 @@ a:not([class]):hover { color: var(--color-primary-darker); }
 .utility-bar__note { color: var(--color-yellow-bright); font-weight: var(--fw-semibold); letter-spacing: 0.03em; }
 @media (max-width: 900px) {
   /* Keep the dark contact strip on phones — phone + email only, drop the
-     right-hand note and centre the pair */
-  .utility-bar { font-size: 0.68rem; }
-  .utility-bar__inner { justify-content: center; min-height: 30px; }
+     right-hand note and centre the pair.
+
+     Sizing is deliberate and must not be shrunk again: this strip holds the
+     phone number and email address, the site's primary conversion path on
+     mobile. At 0.68rem/30px it measured 10.88px text in a 19px-tall target,
+     failing both Lighthouse mobile checks (legible font size <12px, tap
+     target <48px) on the two links that matter most. 0.8rem keeps the text
+     above the legibility floor and the 44px min-height gives a thumb-sized
+     hit area without changing the visual weight of the bar much. */
+  .utility-bar { font-size: 0.8rem; }
+  .utility-bar__inner { justify-content: center; min-height: 44px; }
   .utility-bar__group:first-child { gap: var(--space-2); }
   .utility-bar__group:last-child { display: none; }
+  .utility-bar a {
+    min-height: 44px;
+    padding-block: 0.5rem;
+  }
 }
 
 /* "Technical Services" is the longest label and wraps to two lines on

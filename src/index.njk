@@ -11,8 +11,21 @@ heroHeader: true
     {% for s in home.heroSlides %}
     <div class="hero-slide{{ ' is-active' if loop.first }}{{ ' hero-slide--light' if s.light }}" data-slide role="group" aria-roledescription="slide"
          aria-label="{{ loop.index }} of {{ home.heroSlides.length }}" {% if not loop.first %}aria-hidden="true"{% endif %}>
-      <div class="hero-slide__media">
-        {% image s.img, s.alt, "100vw", { widths: [800, 1280, 1920], loading: (loop.first and "eager" or "lazy"), fetchpriority: (loop.first and "high" or "") } %}
+      <div class="hero-slide__media" data-slide-media>
+        {%- if loop.first %}
+        {% image s.img, s.alt, "100vw", { widths: [400, 800, 1280, 1920], loading: "eager", fetchpriority: "high" } %}
+        {%- else %}
+        {#- Slides 2+ are deferred inside a <template>: the browser does not
+            fetch resources inside one. loading="lazy" cannot do this job here
+            because every .hero-slide is position:absolute/inset:0, so all four
+            count as in-viewport and Chrome loads them immediately — measured at
+            ~78KB of invisible imagery on every homepage visit. site.js clones
+            the template in when the slide is first shown. Without JS the slider
+            never advances, so these slides are never visible and lose nothing. -#}
+        <template data-slide-deferred>
+          {% image s.img, s.alt, "100vw", { widths: [400, 800, 1280, 1920], loading: "lazy" } %}
+        </template>
+        {%- endif %}
       </div>
       <div class="hero-slide__scrim" aria-hidden="true"></div>
       <div class="container hero-slide__content">
