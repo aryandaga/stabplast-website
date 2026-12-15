@@ -7,8 +7,8 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/products/{{ product.slug }}/"
 eleventyComputed:
-  title: "{{ product.name }}"
-  description: "{{ product.summary }}"
+  title: "{{ product.name | safe }}"
+  description: "{{ product.summary | safe }}"
 ---
 {%- set canonical = (page.url | absoluteUrl(site.url)) -%}
 

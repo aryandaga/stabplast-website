@@ -7,8 +7,8 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/products/{{ category.slug }}/"
 eleventyComputed:
-  title: "{{ category.name }}"
-  description: "{{ category.summary }}"
+  title: "{{ category.name | safe }}"
+  description: "{{ category.summary | safe }}"
 ---
 
 <section class="page-hero">
