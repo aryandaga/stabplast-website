@@ -11,7 +11,12 @@ eleventyComputed:
   # "wires & cables — PVC additives". Leading with the product term also
   # keeps the title inside Google's ~60-character budget once the brand
   # suffix from site.seo.titleTemplate is appended.
-  title: "PVC Stabilizers for {{ app.name | safe }}"
+  #
+  # `titlePrefix` overrides the default where "PVC Stabilizers" would be
+  # factually wrong — paints and masterbatch take metallic stearates and
+  # waxes, not PVC heat stabilizers. Never let the template assert a
+  # chemistry the application does not use.
+  title: "{{ app.titlePrefix or 'PVC Stabilizers' }} for {{ app.name | safe }}"
   description: "{{ app.summary | safe }}"
 ---
 {%- set canonical = (page.url | absoluteUrl(site.url)) -%}

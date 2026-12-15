@@ -164,7 +164,26 @@ export default [
     alt: "Bundle of cream CPVC plumbing pipes",
     summary:
       "Dedicated stabilizer systems for chlorinated PVC (CPVC) pipes and fittings for hot and cold water distribution.",
-    detail: false,
+    detail: true,
+    intro:
+      "CPVC runs hotter than PVC and releases more HCl, so pipe and fitting compounds need a stabilizer built for that load. Our CPVC one-packs are formulated grade-by-grade to the resin you run, for both extruded pipe and injection-moulded fittings.",
+    systems: [
+      "CPVC One Pack — Pipe",
+      "CPVC One Pack — Fittings",
+    ],
+    benefits: [
+      "Grades matched to your CPVC resin",
+      "Supplied with or without TiO₂ and colour",
+      "Tuned for pressure, IZOD, VST and impact performance",
+      "Stable across CPVC's higher processing window",
+    ],
+    subApplications: [
+      "Hot & Cold Water Plumbing",
+      "CPVC Pressure Pipe",
+      "Injection-Moulded Fittings",
+      "Industrial Fluid Handling",
+      "Concealed Plumbing Systems",
+    ],
     relatedProducts: [
       "one-pack-stabilizer",
       "calcium-zinc-stabilizer",
@@ -174,12 +193,32 @@ export default [
   },
   {
     slug: "masterbatch",
+    titlePrefix: "Metallic Stearates",
     name: "Masterbatch",
     image: "src/assets/images/applications/masterbatch.jpg",
     alt: "Plastic masterbatch pellets",
     summary:
       "Metallic stearates acting as dispersion aids, lubricants and processing aids in masterbatch production.",
-    detail: false,
+    detail: true,
+    intro:
+      "Metallic stearates and waxes used as dispersion aids, lubricants and release agents in masterbatch and compounding — helping pigment and filler wet out evenly and keeping output clean at high loadings.",
+    systems: [
+      "Metallic Stearates",
+      "Lubricants & Waxes",
+    ],
+    benefits: [
+      "Improves pigment and filler dispersion",
+      "Acts as internal and external lubricant",
+      "Reduces screw torque and die build-up",
+      "Aids release and reduces plate-out",
+    ],
+    subApplications: [
+      "Colour Masterbatch",
+      "Filler Masterbatch",
+      "White Masterbatch",
+      "Additive Masterbatch",
+      "Filled Compounds",
+    ],
     relatedProducts: [
       "calcium-stearate",
       "stearic-acid",
@@ -195,7 +234,26 @@ export default [
     alt: "Rigid and flexible PVC sheets",
     summary:
       "Stabilizer and lubricant systems for rigid and flexible PVC sheet extrusion with clean surface finish.",
-    detail: false,
+    detail: true,
+    intro:
+      "Heat stabilizer and lubricant systems for rigid and flexible PVC sheet, where surface finish and colour hold are judged across the full width of the web.",
+    systems: [
+      "Lead Based One Pack",
+      "Individual Lead Stabilizers",
+    ],
+    benefits: [
+      "Clean, consistent surface finish",
+      "Good colour hold across the full web width",
+      "Wide processing window on calender and extrusion lines",
+      "Light stability for display and signage grades",
+    ],
+    subApplications: [
+      "Rigid PVC Sheet",
+      "Flexible PVC Sheet",
+      "Foam Sheet",
+      "Printing & Laminating Grades",
+      "Packaging Sheet",
+    ],
     relatedProducts: ["one-pack-stabilizer", "dibasic-lead-phosphite"],
   },
   {
@@ -205,7 +263,26 @@ export default [
     alt: "Wood-plastic composite boards",
     summary:
       "Additive systems for wood-plastic composite boards, balancing processing stability and surface quality.",
-    detail: false,
+    detail: true,
+    intro:
+      "Wood-plastic composite puts wood flour, high filler loading and PVC through the same extruder. The additive package has to stabilize the polymer while keeping a heavily filled melt moving and the board surface clean.",
+    systems: [
+      "Calcium-Zinc One Pack",
+      "Metallic Stearates",
+    ],
+    benefits: [
+      "Handles high wood-flour and filler loading",
+      "Lead-free system for indoor applications",
+      "Consistent cell structure in foamed board",
+      "Reduced die build-up on filled compounds",
+    ],
+    subApplications: [
+      "WPC Door Panels",
+      "WPC Wall Panels",
+      "WPC Decking",
+      "WPC Furniture Board",
+      "Foamed WPC Profile",
+    ],
     relatedProducts: ["calcium-zinc-stabilizer", "calcium-stearate"],
   },
   {
@@ -215,7 +292,26 @@ export default [
     alt: "Corrugated roofing sheets",
     summary:
       "Weather-resistant stabilization for PVC roofing sheets exposed to sunlight and the elements.",
-    detail: false,
+    detail: true,
+    intro:
+      "Roofing sheet lives outdoors. The stabilizer has to carry the compound through extrusion and then hold colour and impact through years of UV, heat and rain.",
+    systems: [
+      "Individual Lead Stabilizers",
+      "Calcium-Zinc One Pack",
+    ],
+    benefits: [
+      "Dibasic lead phosphite contributes light and weathering stability",
+      "Colour retention under prolonged UV exposure",
+      "Impact strength retained after heat ageing",
+      "Lead-free calcium-zinc option available",
+    ],
+    subApplications: [
+      "Corrugated PVC Roofing",
+      "Multi-layer Roofing Sheet",
+      "Translucent Roof Sheet",
+      "ASA-Coated Roofing",
+      "Industrial Shed Roofing",
+    ],
     relatedProducts: ["dibasic-lead-phosphite", "calcium-zinc-stabilizer"],
   },
   {
@@ -225,7 +321,26 @@ export default [
     alt: "Stack of colourful PVC edge-banding rolls",
     summary:
       "Stabilizers for PVC edge banding with consistent colour and a smooth, durable finish.",
-    detail: false,
+    detail: true,
+    intro:
+      "Edge banding is a thin, highly visible strip where colour match and surface quality are the product. The stabilizer has to protect a thin section at speed without shifting shade.",
+    systems: [
+      "Calcium-Zinc One Pack",
+      "Lead Based One Pack",
+    ],
+    benefits: [
+      "Consistent shade batch to batch",
+      "Smooth, defect-free surface on thin sections",
+      "Lead-free option for furniture and interiors",
+      "Stable at high line speeds",
+    ],
+    subApplications: [
+      "Furniture Edge Banding",
+      "Modular Kitchen Edging",
+      "Pre-Laminated Board Edging",
+      "Printed & Solid Colour Banding",
+      "High-Gloss Edge Banding",
+    ],
     relatedProducts: ["calcium-zinc-stabilizer", "one-pack-stabilizer"],
   },
   {
@@ -235,17 +350,55 @@ export default [
     alt: "PVC footwear compound granules with finished slippers",
     summary:
       "Stabilizer and lubricant packages for flexible PVC footwear and soles.",
-    detail: false,
+    detail: true,
+    intro:
+      "Flexible PVC footwear compound is highly plasticised and often moulded in colour. The package has to stabilize through repeated heat history while keeping release clean and colour true.",
+    systems: [
+      "Calcium-Zinc",
+      "Metallic Stearates",
+    ],
+    benefits: [
+      "Good colour hold in highly plasticised compound",
+      "Clean mould release",
+      "Lead-free option for consumer-contact articles",
+      "Stable through regrind and repeated heat history",
+    ],
+    subApplications: [
+      "Slippers & Sandals",
+      "PVC Soles",
+      "Air-Blown Footwear",
+      "Injection-Moulded Footwear",
+      "Straps & Uppers",
+    ],
     relatedProducts: ["calcium-zinc-stabilizer", "lead-stearate"],
   },
   {
     slug: "paints",
+    titlePrefix: "Metallic Stearates",
     name: "Paints",
     image: "src/assets/images/applications/paints.jpg",
     alt: "Industrial paint cans",
     summary:
       "Metallic stearates used as matting, anti-settling and flow additives in paints and coatings.",
-    detail: false,
+    detail: true,
+    intro:
+      "Calcium stearate is used in paints and coatings as a matting, anti-settling and flow aid. This is a non-PVC use of the same metallic stearate line, supplied to the same consistency.",
+    systems: [
+      "Metallic Stearates",
+    ],
+    benefits: [
+      "Matting and flatting effect",
+      "Anti-settling in pigmented systems",
+      "Improves flow and sanding properties",
+      "Water repellency in suitable formulations",
+    ],
+    subApplications: [
+      "Decorative Paints",
+      "Industrial Coatings",
+      "Putty & Primers",
+      "Water-Repellent Formulations",
+      "Pigment Pastes",
+    ],
     relatedProducts: ["calcium-stearate"],
   },
 ];
