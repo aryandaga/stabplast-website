@@ -88,9 +88,16 @@ export default {
 
   // ---- SEO defaults ----
   seo: {
-    titleTemplate: "%s | Stabplast Chemo Industries",
+    // Brand suffix is deliberately the SHORT form. "Stabplast Chemo
+    // Industries" is 28 characters — nearly half of Google's ~60-character
+    // title budget — which was truncating 15 pages in the SERP. The full
+    // legal name still appears in the Organization schema, og:site_name,
+    // the header and the footer, so brand presence is not lost; only the
+    // repeated tail is shortened. Keep page titles themselves under ~45
+    // characters so the whole thing fits.
+    titleTemplate: "%s | Stabplast",
     defaultTitle:
-      "Stabplast Chemo Industries | PVC Stabilizer Manufacturer & Supplier",
+      "PVC Stabilizer Manufacturer in India | Stabplast",
     ogImage: "/assets/og-default.jpg", // [VERIFY] add a branded 1200×630 image
     twitterHandle: "",
   },

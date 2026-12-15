@@ -1,4 +1,10 @@
-{%- set pageTitle = title and (site.seo.titleTemplate | replace("%s", title)) or site.seo.defaultTitle -%}
+{#- `seoTitle` (optional front matter) overrides the <title> tag ONLY. `title`
+    still drives the visible <h1>, the breadcrumb and the JSON-LD headline, so
+    an article can keep a long descriptive heading while its SERP title stays
+    inside Google's ~60-character budget. Set seoTitle only when `title` plus
+    the brand suffix would overflow; otherwise leave it out. -#}
+{%- set titleSource = seoTitle or title -%}
+{%- set pageTitle = titleSource and (site.seo.titleTemplate | replace("%s", titleSource)) or site.seo.defaultTitle -%}
 {%- set pageDesc = description or site.description -%}
 {%- set canonical = (page.url | absoluteUrl(site.url)) -%}
 {%- set ogImage = (socialImage or site.seo.ogImage) | absoluteUrl(site.url) -%}

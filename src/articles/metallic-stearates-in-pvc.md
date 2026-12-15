@@ -1,6 +1,7 @@
 ---
 layout: layouts/article.njk
 title: "Metallic Stearates in PVC: Calcium, Lead and Dibasic Lead Stearate Explained"
+seoTitle: "Metallic Stearates in PVC: A Selection Guide"
 description: "What metallic stearates do in PVC and plastics — how calcium stearate, lead stearate and dibasic lead stearate work as lubricants, acid scavengers and co-stabilizers, and where each fits."
 date: 2026-07-05T09:00:00
 image: "src/assets/images/products/calcium-stearate.jpg"

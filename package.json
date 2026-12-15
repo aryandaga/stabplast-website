@@ -9,7 +9,8 @@
     "build": "eleventy",
     "clean": "rimraf _site",
     "gen:images": "node scripts/gen-product-images.mjs",
-    "gen:categories": "node scripts/gen-category-images.mjs"
+    "gen:categories": "node scripts/gen-category-images.mjs",
+    "seo:ping": "node scripts/submit-indexnow.mjs"
   },
   "author": "Stabplast Chemo Industries Pvt Ltd",
   "license": "UNLICENSED",

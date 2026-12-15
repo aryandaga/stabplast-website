@@ -1,6 +1,7 @@
 ---
 layout: layouts/article.njk
 title: "One-Pack vs Individual PVC Stabilizer Systems: Which Should You Use?"
+seoTitle: "One-Pack vs Individual PVC Stabilizers"
 description: "How one-pack (all-in-one) PVC stabilizer systems compare with dosing individual stabilizers and lubricants — on consistency, cost, inventory and process control."
 date: 2026-07-05T10:00:00
 image: "src/assets/images/products/one-pack-stabilizer.jpg"

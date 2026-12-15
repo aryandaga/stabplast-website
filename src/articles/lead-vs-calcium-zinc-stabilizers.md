@@ -1,6 +1,7 @@
 ---
 layout: layouts/article.njk
 title: "Lead vs Calcium-Zinc PVC Stabilizers: How to Choose"
+seoTitle: "Lead vs Calcium-Zinc PVC Stabilizers"
 description: "A practical comparison of lead-based and calcium-zinc heat stabilizer systems for PVC — chemistry, strengths, limitations, and how to plan a migration."
 date: 2026-07-04
 image: "src/assets/images/hero/hero-3-granules.jpg"
