@@ -4,6 +4,7 @@ pagination:
   data: products.categories
   size: 1
   alias: category
+  addAllPagesToCollections: true
 permalink: "/products/{{ category.slug }}/"
 eleventyComputed:
   title: "{{ category.name }}"
